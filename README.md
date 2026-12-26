@@ -1,5 +1,7 @@
 # Customer Churn Prediction with Explainable AI
 
+**Live demo:** [Open the app](https://churn-prediction-aydh3mltw2cjapw5vdwfpy.streamlit.app/) (English, Italian and Arabic)
+
 An end-to-end machine learning project that predicts which telecom customers are likely to leave, explains why using SHAP, and serves the predictions in a small Streamlit app.
 
 ## Business problem
@@ -16,7 +18,7 @@ Acquiring a new customer costs far more than keeping an existing one. If a compa
 2. **Modeling:** compared a Logistic Regression baseline with a Random Forest (balanced class weights) on an 80/20 stratified split.
 3. **Evaluation:** used ROC-AUC and churn recall instead of accuracy, because a model that always predicts "no churn" would be about 73% accurate and useless.
 4. **Explainability:** used SHAP to show which factors drive the risk, globally and for individual customers.
-5. **App:** built a Streamlit app to score a customer from their details.
+5. **App:** built a multilingual Streamlit app (English, Italian, Arabic) that scores a customer from their details, and deployed it on Streamlit Community Cloud.
 
 ## Results
 
@@ -57,6 +59,8 @@ SHAP shows associations in the data, not proven causes, so any offer should be t
 
 ## App demo
 
+Try it online: [Open the live app](https://YOUR-APP-LINK.streamlit.app). The app is available in English, Italian and Arabic, and you can switch the language from the sidebar.
+
 **High-risk customer** (new, month-to-month, fiber optic, electronic check):
 
 ![High risk](images/Case_1.png)
@@ -71,7 +75,7 @@ The score ranks customers by risk. It is not an exact probability, because the m
 
 - The app uses 8 of the model's inputs and sets the others to 0.
 - Both models use the default 0.5 threshold; a company would choose it based on the cost of an offer versus the value of a retained customer.
-- Possible improvements: hyperparameter tuning, probability calibration, and deploying the app online.
+- Possible improvements: hyperparameter tuning, probability calibration, and a larger set of app inputs.
 
 ## How to run
 
@@ -84,7 +88,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-To re-run the analysis, open `notebooks/analysis.ipynb`.
+To re-run the analysis notebook, also install the analysis libraries (`pip install shap matplotlib seaborn jupyter`) and open `notebooks/analysis.ipynb`.
 
 ## Tech stack
 
